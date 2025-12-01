@@ -1,0 +1,365 @@
+/* style.css - Task Board Styles (Neon Eye-Blinding Theme) */
+/* Full structure preserved — only colors changed */
+
+/* ========================================
+   RESET & BASE STYLES
+   ======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #ff00ff 0%, #00eaff 100%);
+    min-height: 100vh;
+    padding: 20px;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* ========================================
+   HEADER
+   ======================================== */
+
+header {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(255, 0, 255, 0.5);
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+header h1 {
+    color: #ff00cc;
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    text-shadow: 0 0 8px #ff33ff;
+}
+
+.subtitle {
+    color: #ff66dd;
+    font-size: 1.1em;
+}
+
+/* ========================================
+   ADD TASK SECTION
+   ======================================== */
+
+.add-task-section {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0,255,255,0.5);
+    margin-bottom: 30px;
+}
+
+.add-task-section h2 {
+    color: #ff00aa;
+    margin-bottom: 20px;
+    font-size: 1.5em;
+    text-shadow: 0 0 6px #ff66ff;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #ff00aa;
+    font-weight: 600;
+    font-size: 0.95em;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #ff66ff;
+    border-radius: 5px;
+    font-size: 14px;
+    font-family: inherit;
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #00eaff;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+/* ========================================
+   BUTTONS
+   ======================================== */
+
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: inline-block;
+    color: white;
+    text-shadow: 0 0 4px rgba(0,0,0,0.3);
+}
+
+.btn-primary {
+    background: #ff00ff;
+}
+
+.btn-primary:hover {
+    background: #cc00cc;
+    box-shadow: 0 0 10px #ff00ff;
+}
+
+.btn-success {
+    background: #00ff99;
+}
+
+.btn-success:hover {
+    background: #00cc77;
+    box-shadow: 0 0 10px #00ff99;
+}
+
+.btn-danger {
+    background: #ff0044;
+}
+
+.btn-danger:hover {
+    background: #cc0033;
+    box-shadow: 0 0 10px #ff3366;
+}
+
+.btn-warning {
+    background: #ffcc00;
+}
+
+.btn-warning:hover {
+    background: #e6b800;
+    box-shadow: 0 0 10px #ffcc00;
+}
+
+.btn-sm {
+    padding: 6px 12px;
+    font-size: 12px;
+}
+
+/* ========================================
+   TASKS SECTION
+   ======================================== */
+
+.tasks-section {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(255,0,255,0.4);
+    margin-bottom: 30px;
+}
+
+.tasks-section h2 {
+    color: #ff00cc;
+    margin-bottom: 20px;
+    font-size: 1.5em;
+    text-shadow: 0 0 6px #ff66ff;
+}
+
+/* ========================================
+   FILTER SECTION
+   ======================================== */
+
+.filter-section {
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.filter-section label {
+    font-weight: 600;
+    color: #ff00cc;
+}
+
+.filter-section select {
+    padding: 8px 12px;
+    border: 2px solid #ff66ff;
+    border-radius: 5px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* ========================================
+   TASK COLUMNS (KANBAN STYLE)
+   ======================================== */
+
+.task-columns {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+@media (max-width: 1024px) {
+    .task-columns {
+        grid-template-columns: 1fr;
+    }
+}
+
+.task-column {
+    background: #ffe6ff;
+    border-radius: 8px;
+    padding: 15px;
+    min-height: 300px;
+    box-shadow: 0 0 12px rgba(255,0,255,0.3);
+}
+
+.column-header {
+    padding: 12px;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    text-align: center;
+    font-size: 1.1em;
+    font-weight: 600;
+}
+
+.todo-header {
+    background: #ff99cc;
+    color: #ff0066;
+}
+
+.progress-header {
+    background: #ffeb66;
+    color: #cc7700;
+}
+
+.done-header {
+    background: #b3ffdd;
+    color: #00aa66;
+}
+
+/* ========================================
+   TASK CARDS
+   ======================================== */
+
+.task-list {
+    min-height: 200px;
+}
+
+.task-card {
+    background: white;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 10px;
+    box-shadow: 0 0 10px rgba(255,0,255,0.2);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.task-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 12px rgba(255,0,255,0.4);
+}
+
+.task-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    margin-bottom: 10px;
+    gap: 10px;
+}
+
+.task-title {
+    font-weight: 600;
+    color: #ff0099;
+    font-size: 1.05em;
+}
+
+.priority-badge {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.priority-high {
+    background: #ff6688;
+    color: white;
+}
+
+.priority-medium {
+    background: #ffd966;
+    color: #aa6600;
+}
+
+.priority-low {
+    background: #99e6ff;
+    color: #006699;
+}
+
+.task-description {
+    color: #cc33cc;
+    font-size: 0.9em;
+    margin-bottom: 12px;
+    line-height: 1.5;
+}
+
+.task-meta {
+    font-size: 0.8em;
+    color: #ff66ff;
+    margin-bottom: 12px;
+}
+
+.task-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* ========================================
+   EMPTY STATE
+   ======================================== */
+
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: #ff99ff;
+}
+
+/* ========================================
+   FOOTER
+   ======================================== */
+
+footer {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0,255,255,0.5);
+    text-align: center;
+    color: #ff33cc;
+    font-size: 0.9em;
+}
+
+footer strong {
+    color: #ff00ff;
+}
+
+/* ========================================
+   LOADING OVERLAY
+   =================
