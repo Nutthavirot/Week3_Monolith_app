@@ -3,6 +3,9 @@
 ## Monolithic Architecture
 Monolithic Architecture คือ สถาปัตยกรรมซอฟต์แวร์ที่รวมทุกฟังก์ชันการทำงาน เช่น ส่วนติดต่อผู้ใช้ (User Interface), ตรรกะทางธุรกิจ (Business Logic) และฐานข้อมูล (Database) ไว้ใน โค้ดเบสเดียว (Single Codebase) และ แพ็กเกจเดียว ซึ่งทำให้พัฒนาและปรับขนาดแอปพลิเคชันในภาพรวมง่ายในช่วงแรก 
 
+## Demo
+[ตัวอย่าง](https://nutthavirot.github.io/Week3_Monolith_app/)
+
 ## Features
 - View all tasks
 - Create new task
