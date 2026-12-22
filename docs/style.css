@@ -1,0 +1,90 @@
+:root {
+    color-scheme: light;
+    --bg: #f2f5f4;
+    --surface: #ffffff;
+    --ink: #233b39;
+    --muted: #536b68;
+    --line: #d6e2df;
+    --accent: #286b62;
+    --accent-hover: #20574f;
+    --shadow: 0 4px 18px rgba(35, 59, 57, .06);
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    padding: clamp(14px, 3vw, 36px);
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.55 "Segoe UI", system-ui, sans-serif;
+}
+.container { max-width: 1280px; margin: 0 auto; }
+header, section, footer {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: clamp(18px, 3vw, 30px);
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+}
+header { background: #e1eeea; }
+h1, h2, h3, h4, p { margin: 0; }
+h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); letter-spacing: -.04em; }
+h2 { font-size: 1.4rem; margin-bottom: 18px; }
+.subtitle, .task-meta, .task-card small, footer { color: var(--muted); }
+.form-group { margin-bottom: 16px; }
+label { font-weight: 600; }
+.form-group label { display: block; margin-bottom: 6px; }
+input, textarea, select {
+    font: inherit;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid #adbfba;
+    border-radius: 8px;
+    padding: 10px 12px;
+}
+.form-group input, .form-group textarea, .form-group select { width: 100%; }
+textarea { resize: vertical; }
+:focus-visible { outline: 3px solid #79a99e; outline-offset: 2px; }
+.btn {
+    border: 0;
+    border-radius: 8px;
+    padding: 10px 18px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    color: white;
+    background: var(--accent);
+}
+.btn:hover { filter: brightness(.92); }
+.btn-primary { background: var(--accent); }
+.btn-primary:hover { background: var(--accent-hover); }
+.btn-success { background: #347256; }
+.btn-danger { background: #a64e50; }
+.btn-warning { background: #82601f; }
+.btn-info { background: #426b83; }
+.btn-sm { padding: 6px 10px; font-size: .82rem; }
+.filter-section { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+.task-columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.task-column { background: #f2f6f5; border: 1px solid var(--line); border-radius: 12px; padding: 14px; min-height: 220px; }
+.column-header { padding: 10px 12px; border-radius: 8px; margin-bottom: 12px; font-size: 1rem; }
+.todo-header { background: #dce8f1; color: #34566d; }
+.progress-header { background: #f2e6cd; color: #70531c; }
+.done-header { background: #d9eadf; color: #325d45; }
+.task-card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; margin-bottom: 10px; overflow-wrap: anywhere; }
+.task-header { display: flex; justify-content: space-between; align-items: start; gap: 8px; margin-bottom: 8px; }
+.task-title, .task-header h4 { font-weight: 650; }
+.priority-badge { border-radius: 20px; padding: 3px 8px; font-size: .7rem; font-weight: 700; white-space: nowrap; }
+.priority-high { background: #f4dede; color: #823c40; }
+.priority-medium { background: #f2e6cd; color: #70531c; }
+.priority-low { background: #dce8f1; color: #34566d; }
+.task-card p, .task-description { color: var(--muted); font-size: .92rem; margin-bottom: 8px; }
+.task-card small, .task-meta { display: block; font-size: .78rem; margin-bottom: 10px; }
+.task-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.empty-state { color: var(--muted); text-align: center; padding: 24px 8px; }
+footer { text-align: center; font-size: .9rem; }
+.loading-overlay { position: fixed; inset: 0; background: rgba(35, 59, 57, .25); display: flex; align-items: center; justify-content: center; gap: 10px; }
+.spinner { width: 24px; height: 24px; border: 3px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (max-width: 850px) { .task-columns { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
